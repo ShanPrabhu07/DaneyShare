@@ -12,4 +12,4 @@ Then User lands on the My projects Page
 Examples:
 
 |userName|
-|jaswanth.k@ecgroup-intl.com|
+|shanmuga.k@ecgroup-intl.com|

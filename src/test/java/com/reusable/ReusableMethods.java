@@ -13,10 +13,12 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
@@ -24,9 +26,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class ReusableMethods {
 	
-	WebDriver driver;
-	Properties prop;
-
+	public static WebDriver driver;
+	static Properties prop;
 	
 	public WebDriver driverSetup() throws IOException {
 	
@@ -99,12 +100,25 @@ public class ReusableMethods {
 
 	}
 	
-	public void VisiblityWait(WebElement ele) {
+	public void VisiblityWait(WebDriver driver, WebElement ele) {
 		
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(90));
 		wait.until(ExpectedConditions.visibilityOf(ele));
 
 	}
-	
+		 
+	 public static void driverInstance(WebDriver driverInstance) {
+		
+	 driver=driverInstance;   // In the stepDef class we are using this method after the driver setup. so that the driver value is assigned here. In the below return method we are returning the driver so that its globally accessible
+		 
+	 }
+	 
+	 public static WebDriver setDriver() {
+			
+		return driver; // This method is global for all the packages used to g
+			 
+		 }
+
+
 
 }

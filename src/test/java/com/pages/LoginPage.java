@@ -20,6 +20,8 @@ public class LoginPage extends ReusableMethods{
 		PageFactory.initElements(driver, this);
 	}
 	
+	By btn = By.xpath("//div[text()='Log in with Paratext']");
+	
 	@FindBy(xpath="//a[text()='Log In']")
 	WebElement loginBtn;
 	
@@ -59,31 +61,37 @@ public class LoginPage extends ReusableMethods{
 	}
 	
 	public void paratextClickWait() {
+		//waitForPageLoad(driver);
+		//VisiblityWaitByEle(driver, btn);
 		
-		VisiblityWait(loginWithParatext);
+		VisiblityWait(driver,loginWithParatext);
 	}
 	
 	public void nextEmailBtnWait() {
 		
-		VisiblityWait(nextBtnEmail);
+		VisiblityWait(driver, nextBtnEmail);
 	}
 	
 	public void pwdFieldWait() {
 		
-		VisiblityWait(pwdField);
+		VisiblityWait(driver,pwdField);
 	}
 		
 	public void registryWait() {
-		VisiblityWait(registryPageHeading);
+		VisiblityWait(driver,registryPageHeading);
 	}
 	
 	public void myProjWait() {
-		VisiblityWait(MyProjectsHeading);
+		VisiblityWait(driver,MyProjectsHeading);
 	}
 	public String registryPageHeadingTitle() {
 		
 		String heading = registryPageHeading.getText();
 		return heading;
+	}
+	
+	public void emailFieldWait() {
+		VisiblityWait(driver,emailField);
 	}
 	
 	public void emailFill(String email) {
